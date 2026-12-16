@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathptmx,tgtermes}
+\usepackage[margin=26mm,top=26mm,bottom=25mm,headheight=16pt,headsep=9mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{14253A}
+\definecolor{teal}{HTML}{006660}
+\definecolor{slate}{HTML}{4F6477}
+\usepackage[bookmarksopen,linkcolor=teal,citecolor=teal,urlcolor=teal,colorlinks]{hyperref}
+\hypersetup{pdftitle={Dilogarithm ranks for S-units in five imaginary quadratic fields},pdfauthor={Letian Cheng},pdfsubject={Rational symbols and a conditional application of Peng's theorems}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{\color{slate}Letian Cheng}}
+\fancyhead[R]{\small\textsc{\color{slate}Dilogarithm ranks for $S$-units}}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\footrulewidth}{.35pt}
+\fancyfoot[L]{\footnotesize\textsf{\textcolor{teal}{RESEARCH DRAFT}\quad\textcolor{slate}{16 December 2026}}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}\thepage}
+\fancypagestyle{front}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{3.7pt}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\sect}[2]{\section*{\color{ink}#1\quad #2}\addcontentsline{toc}{section}{#1. #2}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\quad}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PB}{\mathcal P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Li}{\operatorname{Li}_2}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\va}[1]{\langle #1\rangle}
+\newcommand{\refentry}[2]{\par\noindent\hangindent=3.2em\makebox[3.2em][l]{\textcolor{teal}{\textbf{[#1]}}}#2\par}
+\newcommand{\worklink}[2]{\href{#1}{\emph{#2}}}
+\linespread{1.105}
+\raggedbottom
+\begin{document}
+\thispagestyle{front}
+\noindent{\color{teal}\small\bfseries NUMBER THEORY}\hfill
+{\color{slate}\small Research draft \quad 16 December 2026}
+\par\vspace{10pt}
+\noindent{\color{ink}\fontsize{23}{26}\selectfont\bfseries Dilogarithm ranks for \(S\)-units in five\\[1pt] imaginary quadratic fields\par}
+\vspace{5pt}\noindent{\large Letian Cheng}\par
+\vspace{7pt}{\color{teal}\hrule height .7pt}\vspace{7pt}
+\noindent
+\textbf{Abstract.} For each norm-Euclidean imaginary quadratic field we compute the rank in the rational pre-Bloch group of all symbols $[z]$ for which $z$ and $1-z$ have prime support of norm at most $X$. We give bounded representatives spanning this space, including at the smallest cutoffs. We also compute the joint rank for different fields and cutoffs. Shared pairs of rational primes account for the entire rank deficit. These symbol calculations are unconditional. Applying Peng's conditional results on Zagier's dilogarithm conjecture gives the corresponding transcendence degrees over the field of algebraic logarithms.
+
+\sect{1}{Prime support and ranks}
+Take $d\in\{1,2,3,7,11\}$ and $F=F_d=\Q(\sqrt{-d})\subset\C$. For real $X\ge1$ let $S$ consist of the prime ideals $\mathfrak p$ of $\OO_F$ with $N\mathfrak p\le X$. Write $U_S$ for the $S$-unit group. Our set of arguments is
+\[
+           A_d(X)=\{z\in F\setminus\{0,1\}:z,1-z\in U_S\}.
+\]
+Let $T$ be the rational primes below $S$, $e=|T|$, and $s$ the number of split primes in $T$. Thus $m=|S|=e+s$. An inert rational prime $p$ enters at $X=p^2$. Define $b=\mathbf 1_{X\ge h_d}$ by
+\[
+\begin{array}{c|ccccc}
+d &1&2&3&7&11\\ \hline
+h_d&2&3&1&2&4
+\end{array}
+\]
+Let $W_d(X)$ be the span of $[z]$ for $z\in A_d(X)$ in the rational pre-Bloch group $\PB(F)$, and let $W_d(X)^-$ be its negative eigenspace for conjugation.
+
+\lead{Theorem 1.}
+For every such $d,X$,
+\[
+        \dim W_d(X)=\binom m2+b,\qquad
+        \dim W_d(X)^-= es+b .
+\]
+It suffices to use $z=a/b'$ with $a,b'\in\OO_F$ and
+$\max\{N(a),N(b'),N(b'-a)\}\le\max\{36,X^2\}$ among these arguments.
+
+\noindent
+Section 4 combines fields with arbitrary cutoffs. Section 5 explains exactly which statements about numerical values depend on [P]. No solution of an $S$-unit equation is required to use the rank formulas.
+
+\newpage
+\sect{2}{Generating the exterior square}
+For a number field $F$, $\PB(F)$ is the rational vector space on $[z]$, $z\ne0,1$, modulo the five-term relations
+\[
+ [x]-[y]+[y/x]-[(1-x^{-1})/(1-y^{-1})]+[(1-x)/(1-y)]=0
+\]
+for distinct $x,y\ne0,1$. Put $V_F=F^\times\otimes_{\Z}\Q$ and denote the image of $x$ by $\va{x}$. The boundary $\partial[z]=\va{z}\wedge\va{1-z}$ is well defined by expansion. Its kernel $\BB(F)$ is the rational Bloch group. In our five fields $\dim\BB(F)=1$ by the Borel regulator theorem [N, Theorem 3.2]. The Bloch--Wigner function $D$ induces the regulator, is positive in the upper half-plane and changes sign under conjugation. In particular $\BB(F)$ is entirely negative.
+
+Use the basis $1,w$ of $\OO_F$, with $w=\sqrt{-d}$ for $d=1,2$ and $w=(1+\sqrt{-d})/2$ otherwise. We take $\operatorname{Im}w>0$. Every complex number lies within $\delta=3/\sqrt{11}<1$ of a lattice point. For $d=1,2$ the centered rectangle gives radius $\sqrt{1+d}/2$. In the other cases split the fundamental parallelogram along the side joining $1$ to $w$. Each triangle has circumradius $(1+d)/(4\sqrt d)\le\delta$. A triangle is covered by the disks of its circumradius about its vertices, as follows by barycentric averaging of squared distances. Thus norm division is Euclidean. Units are roots of unity, so $V_S=U_S\otimes\Q$ has as basis one generator per prime in $S$.
+
+\lead{Prime step.}
+Order the prime generators by increasing norm, breaking ties arbitrarily. Write $V_0$ for the span of the earlier primes when adjoining $\pi$ of norm $q$. Suppose all of $\bigwedge^2 V_0$ has already been generated by allowed boundaries. Choose one integral representative $r$ of norm $<q$ for each nonzero residue class modulo $\pi$. For each earlier prime generator $\rho$, write
+\begin{equation}
+                 \rho r=r'+c\pi,\qquad r'\text{ the chosen representative.}
+                 \tag{1}
+\end{equation}
+Suppose $N(c)<q$ throughout. If $c\ne0$, take $z=\rho r/r'$. The factors of $r,r',c$ are earlier primes, and $1-z=-c\pi/r'$. Modulo $\bigwedge^2 V_0$ the boundary is therefore
+\[
+     (\va{\rho}+\va r-\va{r'})\wedge\va\pi .
+\]
+If $c=0$ the displayed wedge already vanishes, so omit that term. Sum over all nonzero residues. Multiplication by $\rho$ permutes them, leaving $(q-1)\va\rho\wedge\va\pi$. This gives every new wedge. The three norms in Theorem 1 are bounded by $q^2$. This averaging argument uses the residue representatives of Tate's method [BG, \S3.3].
+
+\newpage
+\sect{3}{The small primes and the Bloch line}
+If $q\ge100$, choose nearest representatives with $|r|\le\delta\sqrt q$. Equation (1) gives $|c|\le\delta(\sqrt q+1)<\sqrt q$. The same argument works with equal-norm predecessors. For $h_d<q<100$ we check (1) by exact integer arithmetic. The following counts include both orders of tied primes.
+\[
+\begin{array}{c|rrrrr}
+ d&1&2&3&7&11\\ \hline
+ \text{primes tested}&24&24&25&21&24\\
+ \text{products}&18576&23356&18459&13508&22278\\
+ \max N(c)/q&45/97&33/43&31/97&22/37&44/47
+\end{array}
+\]
+For reproducibility, enumerate all nonzero $a+bw$ of norm at most 99, sorted by $(N,a,b)$. Keep nonunits not divisible by a previously retained prime. For each $\pi$ take the first point of norm $<q$ for each key $r\bar\pi\bmod q$ in the two integral coordinates. Equality of keys is equivalent to congruence modulo $\pi$. Check that there are $q-1$ keys, then test (1) for every key and every nonassociate prime of norm at most $q$. The included \texttt{check.py} verifies these assertions and the following initial data.
+
+\lead{At $X=h_d$.}
+For $d=1,3$ the symbol $[w]$ has zero boundary and $D(w)>0$. There is at most one prime, so the exterior square is zero. For $d=2,7,11$ the ordered prime bases are respectively
+\[
+       (w,1+w,1-w),\qquad(\bar w,w),\qquad(\bar w,w,2).
+\]
+Here are the initial symbols in the upper half-plane. Wedge coordinates are in lexicographic order. The last column gives coefficients of a zero-boundary combination within each field.
+\[
+\begin{array}{c|c|r|r}
+ d&z&\partial[z]&\text{coefficient}\\ \hline
+ 2&-1/w&(-1,0,0)&6\\
+  &-1/(w-1)&(0,1,0)&0\\
+  &-1/(1+w)&(1,0,-1)&0\\
+  &-1/(2w-1)&(6,0,0)&1\\ \hline
+ 7&-1/(w-1)&-1&2\\
+  &-1/w&2&1\\ \hline
+ 11&-1/(w-1)&(-1,0,0)&24\\
+  &-1/(3+2w)&(6,0,-3)&2\\
+  &-1/(2w-6)&(6,3,0)&1\\
+  &(w-1)/2&(2,-1,2)&3
+\end{array}
+\]
+The first rows up to the next-to-last span the exterior square in each block. The indicated combination has positive regulator and generates the Bloch line. The listed fractions have all three norms at most 36. This starts induction for every $X\ge h_d$.
+
+\newpage
+\sect{4}{Small cutoffs and simultaneous ranks}
+\lead{Below $h_d$.}
+For $d=1,7$ there are no allowed prime ideals and no two units sum to one. For $d=2$ only the prime above 2 can appear. Write an argument as $a/c$ with $a+b=c$ primitive. The three nonzero terms are pairwise coprime. At least two are units $\pm1$, so the argument is real. The exterior square is zero, and injectivity of the regulator on $\BB(F)$ makes the symbol zero.
+
+For $d=11$ the only remaining nonempty case is $3\le X<4$, with the two primes $w,\bar w$ above 3. In a primitive triple there must be a unit. If two terms are units, the third would be divisible by 2, which is excluded. After rearranging and changing signs we have
+\[
+               \pm w^k\pm\bar w^\ell=1,\qquad k,\ell\ge1 .
+\]
+The reverse triangle inequality forces $k=\ell$, since $3-\sqrt3>1$. The signs must agree. Write $t_k=w^k+\bar w^k$. Then $t_0=2$, $t_1=1$ and $t_k=t_{k-1}-3t_{k-2}$. Thus $t_k\equiv1\bmod3$ for $k>0$, forcing $t_k=1$. Starting at $k=2$, the residues modulo 9 repeat $4,1,7$, so any $k>1$ with $t_k=1$ is divisible by 3. But $t_{3j}=t_j(t_j^2-3^{j+1})$ cannot be 1. Hence $k=1$. The only arguments are obtained from $w$ by permuting the three terms of $w+\bar w=1$. Their symbols agree up to sign by the rational five-term symmetries [N, \S2]. The boundary of $[w]$ spans the exterior square.
+
+This finishes the exceptional cutoffs. In general we have proved
+\[
+ \partial W_d(X)=\bigwedge\nolimits^2 V_S,\qquad
+ \dim\ker(\partial|_{W_d(X)})=b .
+\]
+Conjugation swaps the two primes at each split prime and fixes the remaining ones. Thus $\dim V_S^+=e$ and $\dim V_S^-=s$. The negative part of the exterior square is $V_S^+\wedge V_S^-$. The kernel is negative, proving Theorem 1.
+
+\lead{Theorem 2 \textup{(joint rank).}}
+Take any subset of the five fields with individual cutoffs $X_d$. Form $W=\sum_d W_d(X_d)$ inside $\PB(E)$ for their compositum $E$. Let $J$ be the set of unordered pairs of distinct rational primes contained together in at least one $T_d$. Then
+\begin{align*}
+ \dim W^- &=\sum_d(e_ds_d+b_d),\\
+ \dim W &= |J|+\sum_d\left(e_ds_d+\binom{s_d}{2}+b_d\right).
+\end{align*}
+
+\newpage
+\sect{5}{Proof of the joint formula and numerical application}
+\begin{proof}[Proof of Theorem 2]
+Each $\PB(F_d)$ embeds in $\PB(E)$. Indeed the exterior square map is injective under extension of rationalized multiplicative groups, and any class in the remaining Bloch kernel is detected by its complex volume at the chosen embedding of $F_d$. The same argument works with any larger number field as target.
+
+In $V_E$, the positive part of $V_{S_d}$ has basis the rational primes in $T_d$. For a split prime their product gives the rational prime up to a unit, and at a ramified prime a factor of two on valuations is invertible over $\Q$. The negative part, denoted $L_d$, transforms under the quadratic character $\chi_d$ of $\operatorname{Gal}(E/\Q)$ attached to $F_d$. These characters are distinct. Hence the rational prime space $R$ and the $L_d$ form a direct sum. With $R_d$ spanned by $T_d$, the total boundary image is
+\[
+ \sum_d\bigwedge\nolimits^2 R_d
+ \quad\oplus\quad\bigoplus_d (R_d\wedge L_d)
+ \quad\oplus\quad\bigoplus_d\bigwedge\nolimits^2 L_d .
+\]
+The first space has dimension $|J|$ because it is spanned by a subset of the standard prime wedges. The middle space is the entire negative image. The last spaces are disjoint even though each has trivial character, by the exterior square decomposition of a direct sum.
+
+Complex conjugation is central on $E$. Thus all Borel coordinates of a conjugation-fixed Bloch class vanish, so $\BB(E)^+=0$ by [N]. Each $W_d(X_d)^-$ is a $\chi_d$-space and their sum is direct. This proves the negative rank and shows that the boundary kernel is the sum of exactly the initial Bloch lines counted by $b_d$. Adding the positive image proves the other formula.
+\end{proof}
+
+\lead{Corollary \textup{(conditional on Peng [P, Theorems 1.1--1.2]).}}
+Let $\LL=\A(2\pi i,\log\alpha:\alpha\in\A^\times)$, allowing all branches. For $A=\bigcup_d A_d(X_d)$ the joint transcendence degrees are
+\[
+ \trdeg_{\LL}\LL(D(z):z\in A)=\dim W^-,\qquad
+ \trdeg_{\LL}\LL(\Li(z):z\in A)=\dim W.
+\]
+The bounded lists from Theorem 1 attain both ranks.
+
+\noindent
+Indeed, [P, Theorem 1.1] gives the first equality since $[z]-[\bar z]$ spans the negative part as $z$ varies. Theorem 1.2 there gives the lower bound for ordinary dilogarithms by selecting independent symbols. For completeness we give the upper bound on the next page. The symbol arguments in Sections 1--4 and Theorem 2 use neither period hypothesis in [P].
+
+\newpage
+\sect{6}{Relations, an example and attribution}
+\lead{The upper bound for ordinary values.}
+The class of $\Li(z)$ in $\C/\LL$ satisfies the five-term relation. Indeed, let $f_j$ be its five arguments from Section 2 and $e_j$ their alternating signs starting with $+1$. On $0<y<x<1$ all arguments are in $(0,1)$ and
+\[
+ \sum_j e_j\left(\Li(f_j)+\tfrac12\log f_j\log(1-f_j)\right)=\pi^2/6 .
+\]
+To check this, expand the logarithms in those of $x,y,1-x,1-y,x-y$. The derivative is zero because $\sum_j e_j f_j\wedge(1-f_j)=0$ in the rationalized exterior square of the function field. More explicitly, applying $u\wedge v\mapsto\log u\,d\log v-\log v\,d\log u$ to these positive factors gives twice the derivative. Let $y\to x$ from below to obtain the constant. Continue along the connected configuration space of distinct points avoiding $0,1$. At algebraic endpoints the logarithmic products belong to $\LL$, as do branch changes of $\Li$ by its triangular monodromy [DF, (1.2)]. Thus a basis of symbols suffices to generate the field of values over $\LL$. This proves the corollary.
+
+\lead{Example at $X=5$.}
+For all five fields with a common cutoff the ranks are as follows.
+\[
+\begin{array}{c|ccccc}
+ d & 1 & 2 & 3 & 7 & 11\\ \hline
+ T_d & \{2,5\}&\{2,3\}&\{2,3\}&\{2\}&\{2,3,5\}\\
+ s_d &1&1&0&1&2\\
+ \dim W_d^- &3&3&1&2&7\\
+ \dim W_d &4&4&2&2&11
+\end{array}
+\]
+The negative ranks add to 16. The full ranks add to 23 before accounting for three repeated rational wedges. The joint rank is 20. Under [P] these give transcendence degrees 16 and 20, respectively.
+
+\lead{Attribution.}
+Zagier's question [Z, \S10B] for the dilogarithm is formulated in [N, p.~395]. Xuyang Peng's earlier manuscript [P], dated 13 December 2026, already gives the general conditional relation and independence theorems used here, including symbols of nonzero boundary. Our initial draft overlapped those results and their proof strategy. We credit them to Peng. The focus here is the exact prime-support calculation, its bounded witnesses and simultaneous ranks. The residue argument adapts Tate's method. We make no priority claim.
+
+\medskip\noindent{\color{teal}\hrule height .5pt}\medskip
+\noindent{\small\textbf{Status.} Research draft for independent review. OpenAI Codex developed the arguments and code, searched for related work and drafted the text for Letian Cheng. No Lean verification or independent review is claimed.}
+
+\newpage
+\sect{7}{Verification and sources}
+\lead{What is checked.}
+The computer-assisted part of the proof is confined to Section 3. From the repository root run \texttt{python check.py} with Python 3.10 or later. The program needs no third-party packages. It checks all entries in the initial table by exact division, verifies the signs of imaginary parts, tests the displayed kernel combinations, and checks nonzero determinants for the spanning boundary rows. For the products in (1) it verifies the bounds on $c$ and on the numerator, denominator and difference. It also counts the cases and records the largest ratio $N(c)/q$ exactly.
+
+To see why enumeration is exhaustive, write $w^2=tw-n$ and note that
+\[
+       4N(a+bw)=(2a+tb)^2+(4n-t^2)b^2.
+\]
+If the norm is at most $B$, both integral coordinates have absolute value at most $2\sqrt B$. In the finite sieve, every composite has a prime factor of strictly smaller norm. A second associate is removed by the first. All earlier prime factors of a representative are available even if its norm is composite. The test does not depend on a choice between tied primes since both orders are covered. The inequalities in Section 3 apply to the infinite tail without any enumeration.
+
+\lead{Dependencies.}
+For the numerical corollary we use the conclusions of [P] with its stated hypotheses (M) and (Z), the period orbit bound [O] and the étale realization and integral extension comparison [E]. These recent preprints are external inputs. The elementary verification program makes no test of their validity.
+
+\medskip\noindent{\large\bfseries\color{ink}References}\par
+{\small\setlength{\parskip}{5pt}
+\refentry{BG}{K. Belabas and H. Gangl, \worklink{https://www.math.u-bordeaux.fr/~kbelabas/research/K2.pdf}{Generators and relations for $K_2\OO_F$}. See \S3.3, especially Proposition 3.4, for Tate's residue criterion.}
+\refentry{N}{W. D. Neumann, \worklink{https://arxiv.org/pdf/math/9712226}{Hilbert's 3rd Problem and Invariants of 3-manifolds}. Geom. Topol. Monogr. 1 (1998), 383--411, \S2 and Theorem 3.2.}
+\refentry{Z}{D. Zagier, \worklink{https://people.mpim-bonn.mpg.de/zagier/files/scanned/PolylogsDedekindZetaAndKTheory/fulltext.pdf}{Polylogarithms, Dedekind zeta functions, and the algebraic K-theory of fields}. Progr. Math. 89 (1991), 391--430, p.~427.}
+\refentry{DF}{C. Dupont and J. Fresán, \worklink{https://arxiv.org/abs/2305.00789}{A construction of the polylogarithm motive}. Épijournal Géom. Algébrique 9 (2025), no.~3.}
+\refentry{P}{X. Peng, \worklink{https://github.com/Galuisss/papers/blob/a747b532cc73bb28c00d8951e6ad73a86e9e9462/zagiers-dilogarithm-conjecture-and-relations-among-single-valued-polylogarithms.pdf}{Zagier's dilogarithm conjecture and relations among single-valued polylogarithms}. Preprint, 13 December 2026. Theorems 1.1--1.2 and \S\S3--4.}
+\refentry{O}{OpenAI, \worklink{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{Monodromy and algebraic relations among periods}. December 2026 preprint, Theorem 7.3.}
+\refentry{E}{OpenAI, \worklink{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{Algebraic independence of odd zeta values}. December 2026 preprint, Lemma 3.1.}
+}
+\end{document}
